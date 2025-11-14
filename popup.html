@@ -3,11 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Leads Tracker</title>
+    <link rel="icon" type="image/png" href="icon.png" />
     <link rel="stylesheet" href="index.css" />
   </head>
   <body>
-  <input type="text" name="input" id="input-el" placeholder="Enter a link or text here..." />
+    <h2 style="text-align: center; margin-bottom: 16px; color: #5f9341">
+      Leads Tracker
+    </h2>
+    <div class="input-elements">
+      <input
+        type="text"
+        name="input"
+        id="input-labble-el"
+        placeholder="Labble you link"
+      />
+      <input
+        type="text"
+        name="input"
+        id="input-el"
+        placeholder="Enter a link or text here..."
+      />
+    </div>
+    <div id="error-message" class="error-message"></div>
     <button id="save-button">SAVE INPUT</button>
     <button id="tab-button">SAVE TAB</button>
     <button id="delete-button">DELETE ALL</button>
