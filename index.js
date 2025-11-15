@@ -1,6 +1,7 @@
 
 let myleads = [];
 const intputEl = document.getElementById("input-el");
+const intputLabbleEl = document.getElementById("input-labble-el");
 const inputButton = document.getElementById("save-button");
 const ulEl = document.getElementById("ul-el");
 const deleteButton = document.getElementById("delete-button");
@@ -68,5 +69,28 @@ inputButton.addEventListener("click", function () {
     localStorage.setItem("myleads", JSON.stringify(myleads)); // Save to local storage 
     render(myleads);
 })
+
+inputButton.addEventListener("click", function () {
+    myleads.push(intputLabbleEl.value);
+    intputLabbleEl.value = ""; // Clear the input field after saving 
+    localStorage.setItem("myleads", JSON.stringify(myleads)); // Save to local storage 
+    render(myleads);
+})
+
+//saving the input for labble
+intputLabbleEl.addEventListener("change", function () {
+    const labble = intputLabbleEl.value;
+    localStorage.setItem("inputLabble", labble);
+});
+
+// Load the saved labble on page load
+const savedLabble = localStorage.getItem("inputLabble");
+if (savedLabble) {
+    intputLabbleEl.value = savedLabble;
+}
+
+// make labble appear near the link and can be deleted with only one right click
+
+
 
 
