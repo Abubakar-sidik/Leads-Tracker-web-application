@@ -1,3 +1,10 @@
+/* Error message styling */
+.error-message {
+    color: red;
+    margin-bottom: 10px;
+    display: none;
+    font-size: 15px;
+}
 * {
     margin: 0;
     box-sizing: border-box;
@@ -56,11 +63,51 @@ ul {
 li {
     padding: 5px;
     border-bottom: 1px solid #5f9341;
+    position: relative;
+    overflow: visible;
 }
 
 a {
     text-decoration: none;
     color: #5f9341;
+    position: relative;
+}
+
+a::after {
+    content: "Right-click to delete";
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+a::before {
+    content: "";
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #333;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+a:hover::after,
+a:hover::before {
+    opacity: 1;
 }
 
 .input-elements {

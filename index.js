@@ -30,10 +30,14 @@ tabButton.addEventListener("click", function () {
 function render(leads) {
     let listItems = "";
     for (let i = 0; i < leads.length; i++) {
+        const item = leads[i];
+        const displayText = typeof item === 'string' ? item : `${item.label}: ${item.link}`;
+        const href = typeof item === 'string' ? item : item.link;
+        
         listItems += `
         <li data-index="${i}"> 
-            <a target='_blank' href='${leads[i]}'>
-                ${leads[i]}
+            <a target='_blank' href='${href}'>
+                ${displayText}
             </a>
         </li>
         `;
@@ -56,6 +60,10 @@ function render(leads) {
 }
 
 deleteButton.addEventListener("click", function () {
+    if (myleads.length === 0) {
+        showError("no saved leads");
+        return;
+    }
     if (confirm("Are you sure you want to delete all leads?")) {
         myleads = [];
         localStorage.setItem("myleads", JSON.stringify(myleads));
@@ -63,33 +71,50 @@ deleteButton.addEventListener("click", function () {
     }
 });
 
-inputButton.addEventListener("click", function () {
-    myleads.push(intputEl.value);
-    intputEl.value = ""; // Clear the input field after saving 
-    localStorage.setItem("myleads", JSON.stringify(myleads)); // Save to local storage 
-    render(myleads);
-})
 
-inputButton.addEventListener("click", function () {
-    myleads.push(intputLabbleEl.value);
-    intputLabbleEl.value = ""; // Clear the input field after saving 
-    localStorage.setItem("myleads", JSON.stringify(myleads)); // Save to local storage 
-    render(myleads);
-})
+const errorMessage = document.getElementById("error-message");
 
-//saving the input for labble
-intputLabbleEl.addEventListener("change", function () {
-    const labble = intputLabbleEl.value;
-    localStorage.setItem("inputLabble", labble);
-});
-
-// Load the saved labble on page load
-const savedLabble = localStorage.getItem("inputLabble");
-if (savedLabble) {
-    intputLabbleEl.value = savedLabble;
+function showError(msg) {
+    errorMessage.textContent = msg;
+    errorMessage.style.display = "block";
+    setTimeout(() => {
+        errorMessage.style.display = "none";
+    }, 2000);
 }
 
-// make labble appear near the link and can be deleted with only one right click
+// Enter on label field moves to link field
+intputLabbleEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        intputEl.focus();
+    }
+});
+
+// Enter on link field saves if both fields are filled
+intputEl.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        saveInput();
+    }
+});
+
+inputButton.addEventListener("click", function () {
+    saveInput();
+});
+
+function saveInput() {
+    const label = intputLabbleEl.value.trim();
+    const link = intputEl.value.trim();
+    if (!label || !link) {
+        showError("fields are empty");
+        return;
+    }
+    myleads.push({ label, link });
+    intputEl.value = "";
+    intputLabbleEl.value = "";
+    localStorage.setItem("myleads", JSON.stringify(myleads));
+    render(myleads);
+}
 
 
 
